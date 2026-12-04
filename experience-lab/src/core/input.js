@@ -3,7 +3,7 @@ const movementKeys = new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown',
 
 export function createInput(canvas, touch, onAction) {
   const keys = new Set(), touchKeys = new Map(), cleanups = [];
-  let pointer = null, dx = 0, dy = 0;
+  let pointer = null, lastX = 0, lastY = 0, dx = 0, dy = 0;
   const on = (target, type, fn) => {
     target.addEventListener(type, fn);
     cleanups.push(() => target.removeEventListener(type, fn));
@@ -16,11 +16,14 @@ export function createInput(canvas, touch, onAction) {
   on(window, 'keyup', e => keys.delete(e.code));
   on(canvas, 'pointerdown', e => {
     if (pointer !== null || e.button !== 0) return;
-    pointer = e.pointerId;
+    pointer = e.pointerId; lastX = e.clientX; lastY = e.clientY;
     canvas.setPointerCapture(e.pointerId);
   });
   on(canvas, 'pointermove', e => {
-    if (pointer === e.pointerId) { dx += e.movementX; dy += e.movementY; }
+    if (pointer === e.pointerId) {
+      dx += e.clientX-lastX; dy += e.clientY-lastY;
+      lastX=e.clientX; lastY=e.clientY;
+    }
   });
   function release(e) { if (pointer === e.pointerId) pointer = null; touchKeys.delete(e.pointerId); }
   for (const type of ['pointerup','pointercancel','lostpointercapture']) on(canvas,type,release);
