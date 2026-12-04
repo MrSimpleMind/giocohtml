@@ -1,0 +1,26 @@
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101d26;color:#e8f4ef}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden}
+#stage,#stage canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#stage canvas{cursor:grab}
+#stage canvas:active{cursor:grabbing}
+#hud{position:fixed;top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));width:min(360px,calc(100vw - 28px));padding:15px 17px;border:1px solid #d5f1e82a;border-radius:14px;background:#10232cdc;backdrop-filter:blur(8px);pointer-events:none}
+.eyebrow{letter-spacing:.14em;font-size:10px;color:#8ee4cf}
+h1{font-size:23px;margin:5px 0 8px;line-height:1.05}
+p{font-size:12px;line-height:1.45;margin:7px 0}
+#metrics{font-variant-numeric:tabular-nums;color:#8ee4cf}
+.actions{display:flex;flex-wrap:wrap;gap:6px;pointer-events:auto}
+button{font:inherit;font-size:12px;border:1px solid #9de3d04c;color:#e8f4ef;background:#183c43;padding:8px 10px;border-radius:7px;cursor:pointer;touch-action:manipulation}
+button:hover,button:focus-visible{background:#28606a;outline:2px solid #a1e9d8;outline-offset:1px}
+button:disabled{opacity:.45;cursor:default}
+.hint{color:#bacbc9;font-size:11px}
+#crosshair{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;color:#faffff99;font-size:22px}
+#touch{display:none;position:fixed;left:max(15px,env(safe-area-inset-left));bottom:max(15px,env(safe-area-inset-bottom));grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px);gap:5px}
+#touch button{font-size:21px;padding:0;touch-action:none;user-select:none;-webkit-user-select:none}
+#touch button:first-child{grid-column:2}
+#touch button:nth-child(2){grid-row:2;grid-column:1}
+#touch button:nth-child(3){grid-row:2;grid-column:2}
+#touch button:nth-child(4){grid-row:2;grid-column:3}
+#error{position:fixed;inset:auto 16px 16px;padding:18px;border:1px solid #ed9b8b;background:#401e20;border-radius:10px;overflow-wrap:anywhere;z-index:5}
+[hidden]{display:none!important}
+@media (pointer:coarse),(max-width:750px){#touch{display:grid}#hud{padding:10px 12px;width:min(315px,calc(100vw - 28px))}h1{font-size:19px}.hint{display:none}}

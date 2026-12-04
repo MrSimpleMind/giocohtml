@@ -1,0 +1,25 @@
+{
+  "name": "html-experience-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build && node scripts/check-build.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "check": "node scripts/check-source.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "@dimforge/rapier3d-compat": "0.19.3",
+    "simplex-noise": "4.0.3"
+  },
+  "devDependencies": {
+    "vite": "7.2.2",
+    "vite-plugin-singlefile": "2.3.0"
+  }
+}
