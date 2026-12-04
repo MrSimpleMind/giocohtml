@@ -28,10 +28,17 @@ async function start(){
  const state={x:22,z:69,y:0,yaw:.14,pitch:-.025};state.y=height(state.x,state.z)+1.75;
  const initial={...state};
  const keys=new Set();let vertical=0;
- window.addEventListener('keydown',e=>{if(e.target.closest?.('button'))return;keys.add(e.code);if(!e.repeat&&e.code==='KeyF')setFly(!flight);if(!e.repeat&&e.code==='KeyH')photo(!hidden);if(!e.repeat&&e.code==='Escape'){cinema=false;photo(false);}});
+ window.addEventListener('keydown',e=>{if(!input.locked&&e.target.closest?.('button'))return;keys.add(e.code);if(!e.repeat&&e.code==='KeyF')setFly(!flight);if(!e.repeat&&e.code==='KeyH')photo(!hidden);if(!e.repeat&&e.code==='Escape'){cinema=false;photo(false);}});
  window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>{keys.clear();vertical=0;});document.addEventListener('visibilitychange',()=>{keys.clear();vertical=0;});
  for(const b of document.querySelectorAll('[data-height]')){b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);vertical=Number(b.dataset.height);};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>{vertical=0;};}
- const input=createInput(renderer.domElement,$('touch'),()=>setFly(!flight));
+ const input=createInput(renderer.domElement,$('touch'),()=>setFly(!flight),{onLockChange:({locked,fallback,supported})=>{
+  keys.clear();vertical=0;
+  $('mouseLook').textContent=locked?'Visuale FPS attiva':'Visuale FPS';
+  $('mouseLook').setAttribute('aria-pressed',String(locked));
+  $('mouseLook').disabled=!supported;
+  $('lookStatus').textContent=locked?'Esc per accedere ai controlli.':fallback?'Cattura non disponibile: trascina per guardare o riprova Visuale FPS.':'Clicca sulla scena per catturare il mouse.';
+ }});
+ $('mouseLook').onclick=()=>input.requestLock();
  function setFly(v){flight=v;cinema=false;$('fly').textContent=flight?'Volo libero':'Cammina';$('fly').setAttribute('aria-pressed',String(flight));$('vertical').hidden=!flight||!started||hidden;if(!flight){if(height(state.x,state.z)<.25){Object.assign(state,initial);}state.y=height(state.x,state.z)+1.75;}}
  function photo(v){hidden=v;$('hud').hidden=v||!started;$('show').hidden=!v||!started;$('cross').hidden=v||!started;$('touch').hidden=v||!started;$('vertical').hidden=v||!flight||!started;}
  function allowed(x,z){return Math.hypot(x,z)<122&&height(x,z)>.25&&!temple.obstacles.some(o=>Math.hypot(x-o.x,z-o.z)<o.r+.32);}
@@ -45,10 +52,10 @@ async function start(){
  $('quality').onclick=()=>{low=!low;quality();};$('light').onclick=()=>{$('light').textContent='Luce: '+air.next();};
  $('sound').onclick=async()=>{try{const on=await audio.toggle();$('sound').textContent='Audio '+(on?'ON':'OFF');$('sound').setAttribute('aria-pressed',String(on));}catch(e){$('notice').textContent='Audio non disponibile.';}};
  $('fly').onclick=()=>setFly(!flight);$('home').onclick=()=>{cinema=false;Object.assign(state,initial);setFly(false);};
- $('tour').onclick=()=>{cinema=!cinema;if(cinema){flight=true;$('fly').textContent='Volo libero';$('fly').setAttribute('aria-pressed','true');$('notice').textContent='Panorama automatico. Trascina o muoviti per interrompere.';}else{$('notice').textContent='';}};
+ $('tour').onclick=()=>{cinema=!cinema;if(cinema){flight=true;$('fly').textContent='Volo libero';$('fly').setAttribute('aria-pressed','true');$('notice').textContent='Panorama automatico. Muovi la visuale o cammina per interrompere.';}else{$('notice').textContent='';}};
  $('photo').onclick=()=>photo(true);$('show').onclick=()=>photo(false);
  let ready=false;
- $('enter').onclick=()=>{if(!ready)return;started=true;$('intro').hidden=true;photo(false);};
+ $('enter').onclick=()=>{if(!ready)return;started=true;$('intro').hidden=true;photo(false);input.requestLock();};
  let prev=performance.now(),t=0,frames=0,span=0,region='',regionUntil=0;
  function frame(now){
   const dt=clamp((now-prev)/1000,0,.05);prev=now;t+=dt;
@@ -75,6 +82,6 @@ async function start(){
   span+=Math.max(dt,.0001);frames++;if(span>.7){$('metrics').textContent=engine.backend+' · '+Math.round(frames/span)+' FPS · '+Math.round(state.y)+' m · '+(low?'Eco':'Ultra');span=frames=0;}
  }
  renderer.setAnimationLoop(now=>{try{frame(now);}catch(e){renderer.setAnimationLoop(null);fail(e);}});
- window.aeolia={engine,state,plants,animals,seed:SEED,ground,air};
+ window.aeolia={engine,state,plants,animals,input,seed:SEED,ground,air};
 }
 start().catch(fail);

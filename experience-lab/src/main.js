@@ -28,8 +28,14 @@ async function start(){
   catch(error){console.warn('Rapier non disponibile:',error);}
   const audio=createAudio();
   const launch=()=>{if(!physics){status('Fisica non disponibile. Controlla la console.');return;}physics.launch(camera);audio.ping();};
-  const input=createInput(renderer.domElement,$('touch'),launch);
-  buttons.forEach(b=>b.disabled=false);
+  const input=createInput(renderer.domElement,$('touch'),launch,{onLockChange:({locked,fallback,supported})=>{
+    $('mouseLook').textContent=locked?'Visuale FPS attiva':'Visuale FPS';
+    $('mouseLook').setAttribute('aria-pressed',String(locked));
+    $('mouseLook').disabled=!supported;
+    $('lookStatus').textContent=locked?'Mouse libero di ruotare la visuale · Esc per il menu.':fallback?'Cattura non disponibile: trascina per guardare o riprova Visuale FPS.':'Clicca sulla scena per catturare il mouse.';
+  }});
+  $('mouseLook').onclick=()=>input.requestLock();
+  buttons.forEach(b=>{if(b.id!=='mouseLook')b.disabled=false;});
   $('spawn').disabled=!physics;
   $('spawn').onclick=launch;
   $('audio').onclick=async()=>{
@@ -55,6 +61,6 @@ async function start(){
     } catch(error){renderer.setAnimationLoop(null);report(error);}
   });
   // Permette un controllo manuale e test ripetibili dalla console, senza esporre segreti.
-  window.lab={engine,player,world,physics,config:CONFIG};
+  window.lab={engine,player,world,physics,input,config:CONFIG};
 }
 start().catch(report);

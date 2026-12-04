@@ -13,7 +13,7 @@ node island/verify.mjs
 Output: dist-island/index.html. GitHub Actions "Build Aeolia" produce lo ZIP scaricabile. Aprire l'HTML con Chrome/Edge aggiornato (oppure servirlo su HTTPS). Parametri ?webgl=1 per fallback, ?safe=1 per qualità ridotta senza bloom.
 
 ## Controlli
-WASD/frecce e trascinamento; Shift corsa; F/Spazio volo; Q/E quota; H nasconde HUD. Su touch, frecce e trascinamento; tasti verticali in volo. Panorama è un volo automatico interrotto dal movimento. Luce cambia fra ora dorata, giorno e crepuscolo. Audio richiede gesto. Foto/HUD nasconde i controlli; pulsante HUD li ripristina.
+WASD/frecce e visuale FPS con mouse libero: Esplora Aeolia o clic sulla scena cattura il mouse, Esc lo libera per il menu. Pulsante Visuale FPS per riprendere; se il browser nega la cattura si può trascinare. Shift corsa; F/Spazio volo; Q/E quota; H nasconde HUD. Su touch, frecce e trascinamento; tasti verticali in volo. Panorama è un volo automatico interrotto dal movimento. Luce cambia fra ora dorata, giorno e crepuscolo. Audio richiede gesto. Foto/HUD nasconde i controlli; pulsante HUD li ripristina.
 
 ## Tecniche
 - Heightfield 257x257, rumore Simplex multiscala, coste, montagne, laguna, percorso, materiali con colori per quota/pendenza e dettaglio procedurale.

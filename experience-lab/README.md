@@ -16,7 +16,7 @@ npm run dev
 
 Apri l'indirizzo stampato da Vite (normalmente http://127.0.0.1:5173). Devi vedere un'isola, un anello di colonne e un nucleo luminoso. In alto compare il backend grafico effettivo, il contatore FPS e lo stato della fisica.
 
-- WASD / frecce: movimento. Trascina sulla scena per guardare. Su touch, pulsanti direzionali e trascinamento.
+- WASD / frecce: movimento. Desktop: clicca sulla scena o su Visuale FPS per catturare il mouse; guarda muovendo il mouse senza tenere premuto alcun tasto. Esc libera il cursore per usare il menu. Su touch, pulsanti direzionali e trascinamento. Se Pointer Lock viene negato dal browser, resta disponibile il trascinamento.
 - Spazio o Lancia sfera: proiettile fisico che rimbalza. Massimo 32 sfere.
 - Audio: attiva rumore del mare/vento sintetizzato e suono del lancio.
 - Salva / Carica: posizione e orientamento della camera. Riparti: posizione iniziale e rimozione sfere.
@@ -41,7 +41,7 @@ Per il test offline: apri dist/index.html, disattiva la rete e ricarica. Se file
 | src/config.js | Seed, velocità, limiti, qualità |
 | src/main.js | Avvio e ciclo di aggiornamento |
 | src/core/renderer.js | Three.js WebGPU / fallback WebGL 2, camera, qualità |
-| src/core/input.js | Tastiera e touch |
+| src/core/input.js | Tastiera, Pointer Lock FPS desktop, touch e fallback drag |
 | src/core/player.js | Movimento in prima persona, terreno e collisioni semplici |
 | src/core/physics.js | Rapier WASM, gravità, collisioni sfere e terreno, passo fisso |
 | src/core/audio.js | Sintesi sonora con Web Audio API, senza MP3 |

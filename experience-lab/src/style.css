@@ -24,3 +24,7 @@ button:disabled{opacity:.45;cursor:default}
 #error{position:fixed;inset:auto 16px 16px;padding:18px;border:1px solid #ed9b8b;background:#401e20;border-radius:10px;overflow-wrap:anywhere;z-index:5}
 [hidden]{display:none!important}
 @media (pointer:coarse),(max-width:750px){#touch{display:grid}#hud{padding:10px 12px;width:min(315px,calc(100vw - 28px))}h1{font-size:19px}.hint{display:none}}
+
+/* Desktop FPS: il cursore viene nascosto dal browser quando catturato. */
+#stage canvas{cursor:crosshair}#stage canvas.fps-drag{cursor:grab}#stage canvas.fps-locked{cursor:none}#lookStatus{display:block;font-size:11px;margin:6px 0;color:#d4be88}#notice{display:block}
+@media (pointer:coarse) and (hover:none){.desktop-look,#lookStatus{display:none!important}#stage canvas{cursor:grab}}

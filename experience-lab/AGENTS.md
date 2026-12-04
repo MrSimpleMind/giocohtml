@@ -9,3 +9,5 @@ Obiettivo: creare esperienze ricche, mantenendo un unico HTML finale, senza serv
 5. Esegui npm run check, npm test, npm run build. Il build deve contenere soltanto dist/index.html. Poi prova WebGPU e ?webgl=1, movimento, audio, salvataggi, fisica, modalità offline (Network) e viewport mobile; non dichiarare test non eseguiti.
 6. Aggiorna README con nuovi controlli, moduli, limiti e procedura di riproduzione. Non sovrascrivere il gioco originale. Non committare node_modules o dist salvo decisione esplicita.
 7. Per una nuova esperienza, duplica il template in una cartella separata e cambia name, seed, saveKey e titolo. Evita la condivisione accidentale dei salvataggi.
+
+8. Navigazione desktop standard: riusa createInput e la Pointer Lock API (clic per entrare, movimento libero del mouse, Esc per liberarlo). Mantieni trascinamento touch e fallback quando la cattura non è disponibile. Non invertire gli assi della visuale. Verifica anche il ritorno al menu e il rientro nella modalità FPS.

@@ -15,6 +15,7 @@
     <p id="status" role="status">Inizializzazione del motore…</p>
     <p id="metrics">—</p>
     <div class="actions">
+      <button id="mouseLook" class="desktop-look" aria-pressed="false">Visuale FPS</button>
       <button id="audio" aria-pressed="false">Audio OFF</button>
       <button id="spawn">Lancia sfera</button>
       <button id="save">Salva</button>
@@ -22,7 +23,8 @@
       <button id="reset">Riparti</button>
       <button id="quality" aria-pressed="false">Qualità: alta</button>
     </div>
-    <p class="hint">WASD / frecce: cammina · trascina: guarda · Spazio: lancia<br>Su touch: direzioni a sinistra, trascina la scena a destra.</p>
+    <p class="hint">WASD / frecce: cammina · clic sulla scena: visuale FPS · Esc: libera mouse · Spazio: lancia<br>Su touch: direzioni a sinistra, trascina la scena a destra.</p>
+      <p id="lookStatus" class="desktop-look" role="status">Clicca sulla scena per catturare il mouse.</p>
   </div>
   <div id="touch" aria-label="Controlli movimento">
     <button data-dir="KeyW" aria-label="Avanti">↑</button>
