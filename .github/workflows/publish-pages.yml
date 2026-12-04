@@ -1,0 +1,65 @@
+name: Publish Experience Lab
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'experience-lab/**'
+      - 'gallery/**'
+      - 'palace-prototype.html'
+      - '.github/workflows/publish-pages.yml'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: experience-lab-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # Do not consume private-repository minutes before the owner switches to public.
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/configure-pages@v5
+      - name: Install dependencies
+        working-directory: experience-lab
+        run: npm install --no-audit --no-fund
+      - name: Check and test shared engine
+        working-directory: experience-lab
+        run: |
+          npm run check
+          npm test
+      - name: Build Observatory
+        working-directory: experience-lab
+        run: npm run build
+      - name: Build Aeolia
+        working-directory: experience-lab
+        run: |
+          find island/src -name '*.js' -exec node --check {} \;
+          npx vite build --config island/vite.config.js
+          node island/verify.mjs
+      - name: Assemble and verify gallery
+        run: |
+          node scripts/assemble-pages.mjs
+      - name: Upload temporary Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+          retention-days: 1
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish latest successful build
+        id: deployment
+        uses: actions/deploy-pages@v4

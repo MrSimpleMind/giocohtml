@@ -11,3 +11,5 @@ Obiettivo: creare esperienze ricche, mantenendo un unico HTML finale, senza serv
 7. Per una nuova esperienza, duplica il template in una cartella separata e cambia name, seed, saveKey e titolo. Evita la condivisione accidentale dei salvataggi.
 
 8. Navigazione desktop standard: riusa createInput e la Pointer Lock API (clic per entrare, movimento libero del mouse, Esc per liberarlo). Mantieni trascinamento touch e fallback quando la cattura non è disponibile. Non invertire gli assi della visuale. Verifica anche il ritorno al menu e il rientro nella modalità FPS.
+
+9. Le esperienze sono pubblicate tramite il workflow Publish Experience Lab: non creare workflow separati che accumulano artifact scaricabili. Per nuovi giochi aggiorna gallery/index.html, scripts/assemble-pages.mjs e il build unico. Mantieni i link relativi e il download del singolo HTML.

@@ -82,4 +82,4 @@ Il giocatore segue matematicamente l'altezza del terreno; le sfere usano invece 
 - https://github.com/richardtallent/vite-plugin-singlefile
 - https://developer.mozilla.org/docs/Web/API/Web_Audio_API
 
-Versioni delle dipendenze dirette fissate nel package.json. Dopo la prima installazione conserva package-lock.json per riprodurre le dipendenze transitive. Non ci sono risorse remote a runtime né chiavi API. Prima di pubblicare conserva gli avvisi di licenza delle librerie utilizzate (Three.js, Rapier, simplex-noise). Il repository è privato; nessun hosting è attivato automaticamente.
+Versioni delle dipendenze dirette fissate nel package.json. Dopo la prima installazione conserva package-lock.json per riprodurre le dipendenze transitive. Non ci sono risorse remote a runtime né chiavi API. Prima di pubblicare conserva gli avvisi di licenza delle librerie utilizzate (Three.js, Rapier, simplex-noise). La pubblicazione automatica è predisposta nel workflow Publish Experience Lab; vedere il README della radice per l’attivazione iniziale di GitHub Pages.
