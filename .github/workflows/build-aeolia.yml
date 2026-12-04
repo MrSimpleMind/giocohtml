@@ -1,0 +1,33 @@
+name: Build Aeolia
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'experience-lab/island/**'
+      - 'experience-lab/src/core/**'
+      - 'experience-lab/package.json'
+      - '.github/workflows/build-aeolia.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: experience-lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - name: Syntax check
+        run: find island -path '*/src/*.js' -exec node --check {} \;
+      - run: npx vite build --config island/vite.config.js
+      - run: node island/verify.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aeolia-single-html
+          path: experience-lab/dist-island/index.html
+          if-no-files-found: error
+          retention-days: 30
