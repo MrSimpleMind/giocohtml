@@ -9,8 +9,15 @@ Laboratorio di esperienze interattive distribuite come un singolo HTML.
 | Torre sulla secca | [HTML originale](palace-prototype.html) | [Apri](https://mrsimplemind.github.io/giocohtml/palace-prototype.html) |
 | The Observatory | [Template modulare](experience-lab/README.md) | [Apri](https://mrsimplemind.github.io/giocohtml/observatory.html) |
 | Aeolia | [Isola procedurale](experience-lab/island/README.md) | [Apri](https://mrsimplemind.github.io/giocohtml/aeolia.html) |
+| Zefiro | [HTML scritto a mano, raymarching GLSL](zefiro.html) | [Apri](https://mrsimplemind.github.io/giocohtml/zefiro.html) |
 
 La galleria offre accesso diretto e download dei singoli file HTML. Le illustrazioni della galleria sono vettoriali, non screenshot del rendering. Il prototipo originale è preservato.
+
+## Zefiro: l'approccio "shader-first"
+
+Zefiro è un singolo file di ~40 KB senza dipendenze né build: niente Three.js, niente mesh. Il paesaggio è un campo di altezze procedurale disegnato per pixel con raymarching in un fragment shader WebGL 2 (ombre morbide, acqua con riflessi del terreno, nubi, nebbia atmosferica, quattro ore del giorno). Lo stesso rumore è replicato in JavaScript per collisioni e per tracciare il percorso delle luci nelle valli. La risoluzione si adatta da sola al frame rate. Audio interamente sintetizzato.
+
+Controlli: mouse come cloche (Pointer Lock), Spazio o clic sinistro raffica, WASD/frecce, T ora del giorno, H nasconde l'interfaccia, P salva una foto, M audio, Q qualità, F schermo intero, Esc menu. Touch: trascina per virare, due dita per la raffica. Parametri URL: `?q=low`, `?scale=0.5` (risoluzione interna fissa).
 
 ## Pubblicazione automatica
 
