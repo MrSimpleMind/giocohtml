@@ -4,9 +4,8 @@ on:
   push:
     branches: [main]
     paths:
-      - 'experience-lab/**'
       - 'gallery/**'
-      - 'palace-prototype.html'
+      - 'scripts/assemble-pages.mjs'
       - 'zefiro.html'
       - '.github/workflows/publish-pages.yml'
 permissions:
@@ -28,26 +27,8 @@ jobs:
         with:
           node-version: '22'
       - uses: actions/configure-pages@v5
-      - name: Install dependencies
-        working-directory: experience-lab
-        run: npm install --no-audit --no-fund
-      - name: Check and test shared engine
-        working-directory: experience-lab
-        run: |
-          npm run check
-          npm test
-      - name: Build Observatory
-        working-directory: experience-lab
-        run: npm run build
-      - name: Build Aeolia
-        working-directory: experience-lab
-        run: |
-          find island/src -name '*.js' -exec node --check {} \;
-          npx vite build --config island/vite.config.js
-          node island/verify.mjs
       - name: Assemble and verify gallery
-        run: |
-          node scripts/assemble-pages.mjs
+        run: node scripts/assemble-pages.mjs
       - name: Upload temporary Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

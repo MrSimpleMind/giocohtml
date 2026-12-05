@@ -6,7 +6,7 @@ Documento di riferimento per chiunque costruisca qui una nuova esperienza: perso
 
 Le esperienze in un solo file che impressionano davvero (Shadertoy, demoscene, js13kGames) quasi mai sono "tanti oggetti 3D con l'illuminazione di default". Sono **funzioni matematiche calcolate per pixel dalla GPU**. Così luce, ombre morbide, riflessi, nebbia e atmosfera costano poco e non servono asset.
 
-Lezione dal repo: The Observatory (mesh low-poly + luce standard, 3 MB) sembra un prototipo. Zefiro (raymarching in un fragment shader, 41 KB, zero dipendenze) sembra un paesaggio vero.
+Zefiro usa il raymarching in un fragment shader per rendere un paesaggio procedurale in circa 40 KB.
 
 Regole pratiche:
 - **La qualità percepita viene da luce, colore e movimento**, non dal numero di oggetti. Prima tonemapping (ACES), nebbia atmosferica, luce radente (alba e tramonto), color grading, grana e vignettatura. Poi i contenuti.
@@ -39,18 +39,18 @@ File: [`zefiro.html`](zefiro.html), commentato. Le tecniche:
 - Shadertoy: https://www.shadertoy.com. Cerca "terrain", "clouds", "ocean", "raymarching".
 - The Book of Shaders: https://thebookofshaders.com (le basi dei fragment shader).
 - WebGL2 Fundamentals: https://webgl2fundamentals.org (WebGL 2 senza librerie).
-- Three.js, WebGPU e TSL: https://threejs.org/docs/ (vedi anche experience-lab/README.md).
+- Three.js, WebGPU e TSL: https://threejs.org/docs/
 
 **Strumenti**
 - postprocessing (pmndrs), bloom, SMAA, color grading per Three.js: https://github.com/pmndrs/postprocessing
 - Theatre.js, animazioni e camere cinematografiche: https://www.theatrejs.com
 - ZzFX, effetti sonori in poche centinaia di byte: https://github.com/KilledByAPixel/ZzFX
 - Tone.js, musica e sintesi: https://tonejs.github.io
-- Rapier, fisica (già nel template): https://rapier.rs
+- Rapier, fisica: https://rapier.rs
 - glTF Transform, per comprimere modelli da incorporare (meshopt/draco): https://gltf-transform.dev
 - Roadroller, compressore JS da demoscene per file minuscoli: https://github.com/lifthrasiir/roadroller
 - Spector.js, debug di cosa disegna davvero WebGL: https://spector.babylonjs.com
-- vite-plugin-singlefile (già nel template): https://github.com/richardtallent/vite-plugin-singlefile
+- vite-plugin-singlefile: https://github.com/richardtallent/vite-plugin-singlefile
 - Web Audio API: https://developer.mozilla.org/docs/Web/API/Web_Audio_API
 
 **Ispirazione**
