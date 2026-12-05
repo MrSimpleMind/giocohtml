@@ -2,7 +2,7 @@
 
 Obiettivo: creare esperienze ricche, mantenendo un unico HTML finale, senza servizi esterni a runtime. Il prototipo originale ../palace-prototype.html non va modificato salvo richiesta esplicita.
 
-1. Leggi README.md e EXPERIMENTS.md. Usa src/world/ per i contenuti, src/core/ per infrastruttura. Mantieni config.js come punto centrale dei parametri.
+1. Leggi ../RISORSE.md (direzione artistica e fonti), README.md e EXPERIMENTS.md. Usa src/world/ per i contenuti, src/core/ per infrastruttura. Mantieni config.js come punto centrale dei parametri.
 2. Non reinventare il renderer, la fisica o l'input quando esistono già. Aggiungi dipendenze solo se giustificate. Usa TSL per shader compatibili con entrambi i backend; non passare ShaderMaterial GLSL direttamente a WebGPURenderer.
 3. Nessun CDN, font remoto, fetch di asset, API key, server obbligatorio, dipendenza da public/ o worker esterno. Asset procedurali o importati e incorporati. Conserva licenze di terze parti.
 4. Mantieni il fallback WebGL 2 oppure spiega esplicitamente se un esperimento richiede solo WebGPU. Prevedi qualità ridotta, touch, tastiera, riduzione delle chiamate di rendering e limiti per oggetti/particelle. Audio avviato soltanto su gesto.

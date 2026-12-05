@@ -13,6 +13,8 @@ Laboratorio di esperienze interattive distribuite come un singolo HTML.
 
 La galleria offre accesso diretto e download dei singoli file HTML. Le illustrazioni della galleria sono vettoriali, non screenshot del rendering. Il prototipo originale è preservato.
 
+**Prima di una nuova build leggi [RISORSE.md](RISORSE.md)** (direzione artistica, tecniche, strumenti, fonti e checklist) e [AGENTS.md](AGENTS.md).
+
 ## Zefiro: l'approccio "shader-first"
 
 Zefiro è un singolo file di ~40 KB senza dipendenze né build: niente Three.js, niente mesh. Il paesaggio è un campo di altezze procedurale disegnato per pixel con raymarching in un fragment shader WebGL 2 (ombre morbide, acqua con riflessi del terreno, nubi, nebbia atmosferica, quattro ore del giorno). Lo stesso rumore è replicato in JavaScript per collisioni e per tracciare il percorso delle luci nelle valli. La risoluzione si adatta da sola al frame rate. Audio interamente sintetizzato.
