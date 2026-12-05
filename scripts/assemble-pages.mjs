@@ -5,9 +5,6 @@ const root=resolve(import.meta.dirname,'..');
 const output=resolve(root,'_site');
 const entries=[
   ['gallery/index.html','index.html'],
-  ['experience-lab/dist/index.html','observatory.html'],
-  ['experience-lab/dist-island/index.html','aeolia.html'],
-  ['palace-prototype.html','palace-prototype.html'],
   ['zefiro.html','zefiro.html']
 ];
 await rm(output,{recursive:true,force:true});

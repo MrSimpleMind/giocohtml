@@ -1,19 +1,10 @@
 # HTML Experience Lab
 
-Laboratorio di esperienze interattive distribuite come un singolo HTML.
+[Zefiro](zefiro.html) è un'esperienza di volo nel browser e una possibile base di partenza per nuove esperienze in un singolo HTML.
 
-**Galleria online (dopo l'attivazione di GitHub Pages):** https://mrsimplemind.github.io/giocohtml/
+Dalla [pagina online](https://mrsimplemind.github.io/giocohtml/) puoi [giocare a Zefiro](https://mrsimplemind.github.io/giocohtml/zefiro.html) o scaricare l'HTML.
 
-| Esperienza | Sorgente | Pagina pubblicata |
-|---|---|---|
-| Torre sulla secca | [HTML originale](palace-prototype.html) | [Apri](https://mrsimplemind.github.io/giocohtml/palace-prototype.html) |
-| The Observatory | [Template modulare](experience-lab/README.md) | [Apri](https://mrsimplemind.github.io/giocohtml/observatory.html) |
-| Aeolia | [Isola procedurale](experience-lab/island/README.md) | [Apri](https://mrsimplemind.github.io/giocohtml/aeolia.html) |
-| Zefiro | [HTML scritto a mano, raymarching GLSL](zefiro.html) | [Apri](https://mrsimplemind.github.io/giocohtml/zefiro.html) |
-
-La galleria offre accesso diretto e download dei singoli file HTML. Le illustrazioni della galleria sono vettoriali, non screenshot del rendering. Il prototipo originale è preservato.
-
-**Prima di una nuova build leggi [RISORSE.md](RISORSE.md)** (direzione artistica, tecniche, strumenti, fonti e checklist) e [AGENTS.md](AGENTS.md).
+Prima di una nuova build leggi [RISORSE.md](RISORSE.md) e [AGENTS.md].
 
 ## Zefiro: l'approccio "shader-first"
 
@@ -23,32 +14,19 @@ Controlli: mouse come cloche (Pointer Lock), Spazio o clic sinistro raffica, WAS
 
 ## Pubblicazione automatica
 
-Il workflow [Publish Experience Lab](.github/workflows/publish-pages.yml) verifica e compila entrambe le esperienze con una sola installazione delle dipendenze, crea la galleria e pubblica soltanto quattro file HTML su GitHub Pages. I sorgenti non sono distribuiti tramite Pages (restano nel repository). L'artifact tecnico di Pages scade dopo un giorno; non serve scaricarlo.
-
-Prima configurazione, da effettuare una volta nelle impostazioni del repository:
-1. Settings → General → Danger Zone → Change visibility → Public.
-2. Settings → Pages → Build and deployment → Source → GitHub Actions.
-3. Actions → Publish Experience Lab → Run workflow (main).
-
-Il workflow salta la compilazione quando il repository è privato, così non consuma la quota di minuti. Dopo l'attivazione, le modifiche a motore, giochi e galleria su main avviano automaticamente una nuova pubblicazione. Le modifiche esclusivamente al README non la avviano. Se un build fallisce, il sito già pubblicato non viene sostituito.
-
-Le due vecchie Actions di sola compilazione sono state sostituite. I loro artifact già prodotti scadono secondo la retention originaria; non vengono cancellati da questo workflow.
+Il workflow [Publish Experience Lab](.github/workflows/publish-pages.yml) verifica e pubblica su GitHub Pages la pagina iniziale e il file `zefiro.html`. Si avvia quando cambiano Zefiro, la pagina iniziale, lo script di pubblicazione o il workflow su `main`. Puoi anche avviarlo dalla scheda Actions.
 
 ## Sviluppo locale
 
-Da experience-lab:
+Apri `zefiro.html` in un browser con WebGL 2. Per provare anche la pagina pubblicata, prepara `_site` con Node.js 22 e avvia un server locale:
+
 ```sh
-npm install
-npm run dev
-npm run build
-npx vite build --config island/vite.config.js
-node island/verify.mjs
+node scripts/assemble-pages.mjs
+python3 -m http.server 8000 --directory _site
 ```
 
-Dalla radice del repository: `node scripts/assemble-pages.mjs` prepara la stessa galleria nella cartella ignorata `_site`. Servila con un server HTTP locale per provare le esperienze prima della pubblicazione.
-
-Per nuove esperienze: conserva il contratto del motore e i file singoli, aggiorna gallery/index.html, scripts/assemble-pages.mjs e il workflow di build. Nessuna risorsa remota obbligatoria all'esecuzione.
+Apri [localhost:8000](http://localhost:8000/).
 
 ## Diritti
 
-La pubblicazione del repository non implica di per sé una licenza open source. Non è stata assegnata una licenza generale al prototipo originale o alle esperienze. Le librerie utilizzate conservano le proprie licenze.
+Al repository non è stata assegnata una licenza generale.
