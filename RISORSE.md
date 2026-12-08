@@ -77,3 +77,19 @@ File: [`zefiro.html`](zefiro.html), commentato. Le tecniche:
 6. Menu "vivo" (la scena si muove già dietro il titolo) e modalità foto (nascondi l'interfaccia).
 7. Verifica con screenshot (Playwright) di tutte le varianti visive e test della logica di gioco simulando i frame senza rendering.
 8. Aggiungi l'esperienza alla galleria (`gallery/index.html`), a `scripts/assemble-pages.mjs` e ai `paths` del workflow; aggiorna il README.
+
+## 6. Repository da sperimentare: motion graphics, pixel art e animazioni
+
+Fonte: [video sui sette repository per Claude Code](https://youtu.be/7Y656bMpANs). Risorse da provare tutte, non ancora validate nei nostri progetti. Priorità iniziale: **pixelfx**.
+
+| Repository | Cosa offre e possibili utilizzi | Licenza / costi da verificare |
+|---|---|---|
+| [pixelfx](https://github.com/patch-gg/pixelfx) · [Galleria](https://patch-gg.github.io/pixelfx/) | Effetti pixel art procedurali in JavaScript: magia, fuoco, esplosioni, particelle, meteo e feedback di gioco; esportazione di sprite sheet. Include istruzioni per agenti. Prima risorsa da testare per giochi HTML. | MIT; verificare licenze degli asset/font separati. |
+| [Lemo Opuscar](https://github.com/lemomo-ai/lemo-opuscar) · [Galleria](https://lemomo-ai.github.io/lemo-opuscar/) | Raccolta di 99 stili cinematografici e ricette grafiche per agenti: pixel art, anime, illustrazione, tipografia e animazioni. Utile come riferimento di direzione artistica. | MIT e condizioni CC BY-NC per parte dei contenuti; verificare riuso e servizi esterni opzionali. |
+| [Manim](https://github.com/ManimCommunity/manim) · [Documentazione](https://docs.manim.community/en/stable/) | Motore Python per animazioni di geometria, grafici, diagrammi, formule e concetti. Utile per sequenze esplicative e video prerenderizzati. | MIT; rendering locale. |
+| [librosa](https://github.com/librosa/librosa) · [Documentazione](https://librosa.org/) | Analisi audio in Python: ritmo, battute, frequenze e intensità per sincronizzare effetti, animazioni e montaggio con la musica. | ISC; elaborazione locale. |
+| [Video ShotCraft](https://github.com/Vincentwei1021/video-shotcraft) · [Galleria](https://vincentwei1021.github.io/video-shotcraft/) | Ricette di motion design basate su React e Remotion: transizioni, tipografia, card, trailer e presentazioni di app; riferimento per animazioni di interfaccia. | Apache 2.0; Remotion ha [condizioni di licenza proprie](https://www.remotion.dev/license) da controllare per uso commerciale. |
+| [Blender MCP](https://github.com/ahujasid/mcp-for-blender) | Collegamento MCP per consentire agli agenti di controllare Blender: modellazione, materiali, luci, camere e animazioni 3D. Utile per produrre asset da integrare nei giochi. | GPL 3.0; eventuali servizi IA esterni facoltativi possono essere a pagamento. |
+| [React Three Rapier](https://github.com/pmndrs/react-three-rapier) | Integrazione del motore fisico Rapier con React Three Fiber: collisioni, gravità, attrito, vincoli e corpi rigidi in scene 3D interattive. | MIT; calcolo locale nel browser. |
+
+**Indicazioni per le prove:** distinguere gli strumenti da usare durante lo sviluppo (generazione di asset, rendering, analisi audio) dalle librerie da incorporare nell'HTML finale. Per ogni risorsa verificare licenze effettive, dipendenze, dimensione della build, prestazioni desktop/mobile e compatibilità con il requisito di un solo HTML giocabile offline. Non introdurre servizi esterni, CDN o nuovi framework a runtime senza una scelta esplicita. Queste voci sono riferimenti da esplorare, non dipendenze già installate né decisioni di direzione artistica.
